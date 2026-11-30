@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ryan Grube</title>
+<meta name="description" content="Mechanical engineering portfolio of Ryan Grube: E-CVT design, Simulink modeling, FEA and CNC manufacturing for UCLA Baja SAE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  VOICE   an engineer's build log: plain, specific, confident
+  IDEA    a machinist's job traveler: dark title band, hairline-ruled sections, mono part data
+  PICTURE the real hardware with numbered callouts, inside each project
+  COLOUR/TYPE graphite page, darker graphite bands, one safety-orange accent; Barlow Semi Condensed + Barlow + JetBrains Mono
+  LAYOUT  1080px page, 680px text, image/text rows that stack on phones
+
+  EDITING TIP: change the colors in :root to restyle the whole site.
+*/
+:root{
+  --bg:#14171b;        /* page: graphite, same family as the header */
+  --fg:#e9ecef;        /* text */
+  --muted:#9aa3ac;     /* dates, captions, labels */
+  --rule:#2b3137;      /* hairlines */
+  --soft:#1b1f24;      /* image backing */
+  --accent:#ff7a3d;    /* safety orange */
+  --link:#ff8a4c;
+  --band:#0d0f12;      /* header + footer, a shade darker */
+  --band-fg:#eef1f4;
+  --band-muted:#9aa3ac;
+  --band-accent:#ff8a4c;
+  --display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --sans:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17.5px/1.62 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+img{display:block;max-width:100%;height:auto}
+p{margin:0 0 16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:clamp(56px,10vw,104px);font-weight:800;line-height:.92;letter-spacing:-.015em}
+h2{font-size:clamp(34px,5vw,50px);font-weight:800;line-height:1;letter-spacing:-.01em}
+h3{font-size:clamp(24px,3vw,29px);font-weight:700;line-height:1.1}
+h4{font-size:20px;font-weight:700;line-height:1.2;margin:34px 0 10px}
+.page{max-width:1080px;margin-inline:auto;padding:0 20px 48px}
+.text{max-width:680px}
+.meta{font:400 13.5px/1.6 var(--mono);color:var(--muted);margin:0}
+.flag{display:inline-flex;align-items:center;gap:7px;color:var(--fg)}
+.flag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+/* ---------- dark bands (header + footer) ---------- */
+.band{background:var(--band);color:var(--band-fg)}
+.band-in{max-width:1080px;margin-inline:auto;padding:72px 20px 52px}
+.band .intro{font-size:clamp(19px,2.2vw,22px);line-height:1.45;max-width:620px;margin:22px 0 18px}
+.links{font:400 13.5px/1.6 var(--mono);color:var(--band-muted);display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
+.links a{color:var(--band-accent);text-decoration:none}
+.links a:hover{text-decoration:underline}
+
+/* ---------- project accordions ---------- */
+section.proj{border-top:1px solid var(--rule)}
+section.proj:first-of-type{margin-top:48px}
+section.proj:last-of-type{border-bottom:1px solid var(--rule)}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.chev{width:12px;height:12px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s,border-color .15s;margin:0 6px 8px 0}
+details[open]>summary .chev{transform:rotate(225deg);margin:8px 6px 0 0}
+details.acc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:center;padding:30px 0}
+details.acc>summary h2{margin:0 0 8px;transition:color .15s}
+details.acc>summary .chev{grid-column:2;grid-row:1/span 2}
+details.acc>summary:hover h2,details.sub>summary:hover h3{color:var(--accent)}
+details>summary:hover .chev{border-color:var(--accent)}
+.acc-body{padding:4px 0 64px}
+
+/* nested sections inside a project */
+.subs{margin-top:44px;border-bottom:1px solid var(--rule)}
+details.sub{border-top:1px solid var(--rule)}
+details.sub>summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}
+details.sub>summary h3{transition:color .15s}
+details.sub>summary .chev{width:10px;height:10px}
+.sub-body{padding:8px 0 44px}
+.toggles{display:flex;justify-content:flex-end;gap:18px;margin:0 0 4px;font:400 13px/1 var(--mono)}
+.toggles button{font:inherit;color:var(--muted);background:none;border:0;padding:10px 0;cursor:pointer;min-height:40px}
+.toggles button:hover{color:var(--accent)}
+
+/* small inline toggles: More, deep dive */
+details.more{margin:6px 0 24px}
+details.more>summary{display:inline-flex;align-items:center;gap:10px;font:500 13.5px/1 var(--mono);color:var(--link);padding:10px 0;min-height:40px}
+details.more>summary::before{content:"+";font-size:16px;width:12px}
+details.more[open]>summary::before{content:"−"}
+details.more>div{border-left:2px solid var(--rule);padding:6px 0 4px 20px;margin-top:6px}
+
+/* ---------- layout rows ---------- */
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start}
+.row.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;margin:20px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px;margin:20px 0}
+@media(max-width:820px){.row,.row.flip{grid-template-columns:1fr;gap:26px}.grid3{grid-template-columns:1fr}}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- figures ---------- */
+figure{margin:24px 0}
+.row figure,.grid2 figure,.grid3 figure{margin:0}
+figcaption{font:400 12.5px/1.6 var(--mono);color:var(--muted);margin-top:10px}
+figcaption b{color:var(--fg);font-weight:500}
+.zoom{display:block;border:1px solid var(--rule);background:var(--soft);overflow:hidden;cursor:zoom-in}
+.zoom img{width:100%;transition:transform .5s}
+.zoom:hover img{transform:scale(1.02)}
+.callouts{position:relative}
+.n{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;border:2px solid #fff;font:500 12px/22px var(--mono);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.key{list-style:none;padding:0;margin:12px 0 0;font:400 12.5px/1.75 var(--mono);color:var(--muted)}
+.key b{color:var(--accent);font-weight:500;margin-right:8px}
+.same-scale{display:flex;align-items:flex-start;gap:clamp(16px,4vw,48px);max-width:720px}
+.same-scale>div{flex-basis:0;min-width:0}
+.zoom.bare{border:0;background:none}
+.zoom.card{background:#fff;border:0;padding:10px;border-radius:4px}
+.placeholder{border:1px dashed #3a4148;background:var(--soft);color:var(--muted);font:400 12.5px/1.6 var(--mono);padding:34px 18px;text-align:center;margin:20px 0}
+
+/* ---------- tables ---------- */
+.tbl{overflow-x:auto;margin:14px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+thead th{font:400 12.5px/1.6 var(--mono);color:var(--muted);border-bottom:1px solid var(--fg)}
+.specs th{font:400 12.5px/1.9 var(--mono);color:var(--muted);white-space:nowrap;width:1%;padding-right:26px}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:0;padding-left:16px}
+
+/* ---------- stat + status ---------- */
+.stat{border-left:3px solid var(--accent);padding:4px 0 4px 18px;margin:28px 0}
+.stat strong{display:block;font:800 clamp(30px,4.5vw,40px)/1 var(--display);color:var(--accent);margin-bottom:8px}
+.stat p{margin:0;max-width:600px}
+.eq{font:500 18px/1.4 var(--mono);margin:16px 0;overflow-x:auto}
+ul.plain{list-style:none;padding:0;margin:0 0 18px}
+ul.plain li{position:relative;padding-left:22px;margin-bottom:7px}
+ul.plain li::before{content:"";position:absolute;left:0;top:.6em;width:9px;height:9px;border-radius:50%}
+ul.ok li::before{background:var(--accent)}
+ul.todo li::before{border:1.5px solid var(--muted)}
+.lh{font:500 12.5px/1.4 var(--mono);color:var(--muted);margin:0 0 12px}
+ul.bul{padding-left:20px}ul.bul li{margin-bottom:6px}
+
+/* ---------- other work list ---------- */
+.entry{padding:18px 0;border-top:1px solid var(--rule)}
+.entry:first-child{border-top:0;padding-top:0}
+.entry h3{font-size:24px;margin-bottom:4px}
+.entry .meta{margin-bottom:10px}
+
+/* ---------- footer ---------- */
+footer .band-in{padding:60px 20px 64px}
+footer .big{font:700 clamp(30px,5vw,46px)/1.05 var(--display);color:var(--band-fg);text-decoration:none;border-bottom:3px solid var(--band-accent);display:inline-block;padding-bottom:4px;margin-bottom:22px;overflow-wrap:anywhere}
+footer p{font:400 13.5px/1.7 var(--mono);color:var(--band-muted);margin:0 0 8px}
+footer p a{color:var(--band-accent)}
+
+/* ---------- image viewer ---------- */
+#viewer{position:fixed;inset:0;z-index:40;background:rgba(10,12,14,.92);display:grid;place-items:center;padding:24px;cursor:zoom-out}
+#viewer[hidden]{display:none}
+#viewer img{max-width:min(1600px,100%);max-height:100%;width:auto;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+
+@media(max-width:640px){
+  table{font-size:14.5px}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}
+  .stack td{border:0;padding:3px 0}
+  .stack td::before{content:attr(data-l);display:block;font:400 11.5px/1.6 var(--mono);color:var(--muted)}
+  .band-in{padding-top:52px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- edit mode (only visible while editing) ---------- */
+#edit-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px max(3vw,12px);background:#101317;color:#fff;font:400 13px/1.4 var(--mono);box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+#edit-bar[hidden],#edit-out[hidden]{display:none}
+#edit-bar span:first-child{margin-right:auto}
+#edit-bar button,#edit-out button{font:inherit;min-height:40px;padding:8px 14px;border:1px solid #3a4148;background:#1c2126;color:#fff;cursor:pointer}
+#edit-bar button:hover{border-color:var(--band-accent)}
+#edit-bar button[data-edit=download],#edit-bar button[data-edit=copy]{background:var(--accent);border-color:var(--accent)}
+#edit-msg{color:#ffc9a8;flex-basis:100%;min-height:1em}
+.editing body{padding-bottom:120px}
+.editing [contenteditable]{outline:1px dashed color-mix(in srgb,var(--accent) 50%,transparent);outline-offset:3px;cursor:text}
+.editing td[contenteditable],.editing th[contenteditable]{outline-offset:-3px}
+.editing [contenteditable]:focus{outline:2px solid var(--accent)}
+#edit-out{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:grid;place-items:center;padding:16px}
+#edit-out>div{background:var(--bg);color:var(--fg);padding:20px;width:min(760px,100%)}
+#edit-out textarea{width:100%;height:50vh;font:12px/1.4 var(--mono);margin:8px 0 12px}
+</style>
+</head>
+<body>
+<!--
+  ======================================================================
+  HOW TO EDIT THIS PAGE
+  - Quick text edits: open the site with #edit at the end of the address
+    (or press Ctrl/Cmd+Shift+E), click any text, then Copy page HTML.
+  - Images: put the file in images/, then change both images/NAME.jpg paths
+    in <a class="zoom" href="images/NAME.jpg"><img src="images/NAME.jpg" alt="..."></a>
+  - Placeholders: a <div class="placeholder"> marks an image still to come.
+    Replace the whole <div> with a <figure> like the ones around it.
+  - Callout dots on the render: move them with --x and --y (percent of the image).
+  - New section in the E-CVT project: copy a <details class="sub"> block.
+  - New project: copy a <section class="proj"> block.
+  - Start a section open: add the word open, e.g. <details class="sub" open>.
+  - Colors and fonts: the variables at the top of the <style> block.
+  ======================================================================
+-->
+
+<!-- ============================ HEADER ============================ -->
+<header class="band"><div class="band-in">
+  <h1>Ryan Grube</h1>
+  <p class="intro">Mechanical Engineering at UCLA. E-CVT Project Engineer at UCLA Baja SAE.</p>
+  <p class="links">
+    <span>B.S. Mechanical Engineering, UCLA · 2029</span>
+    <a href="mailto:Ryangr721@gmail.com">Ryangr721@gmail.com</a>
+    <a href="https://www.linkedin.com/in/ryan-grube-0638581b8">LinkedIn ↗</a>
+    <a href="resume.pdf">Resume ↗</a>
+  </p>
+</div></header>
+
+<main class="page">
+
+<!-- ============================ E-CVT PROJECT ============================ -->
+<section class="proj" id="ecvt">
+<details class="acc">
+  <summary>
+    <h2>E-CVT Secondary System</h2>
+    <p class="meta">May 2026 – present · Project Engineer, UCLA Baja SAE · <span class="flag">First parts machined</span></p>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body">
+
+    <div class="row">
+      <figure>
+        <div class="callouts">
+          <a class="zoom bare" href="images/sheave-assembly.png"><img src="images/sheave-assembly.png" alt="CAD render of the E-CVT secondary: static sheave, dynamic sheave with impeller ribs, and helix"></a>
+          <span class="n" style="--x:7%;--y:54%">1</span>
+          <span class="n" style="--x:28%;--y:24%">2</span>
+          <span class="n" style="--x:88%;--y:37%">3</span>
+        </div>
+        <ul class="key">
+          <li><b>1</b>Static sheave</li>
+          <li><b>2</b>Dynamic sheave</li>
+          <li><b>3</b>Helix</li>
+        </ul>
+        <figcaption>The 2026 secondary assembly in SOLIDWORKS.</figcaption>
+      </figure>
+      <div>
+        <p>The electronic CVT's secondary pulley must mechanically react to the electronically controlled primary pulley and is responsible for the majority of power loss.</p>
+        <p>I started by analyzing historic performance, and found errors in legacy design, calculations, and a purely experimental approach. I redesigned the secondary around a Simulink physics model, developing a variable-angle torque cam (known as the helix) sized to stay a fixed FOS above slip regime. I verified each part in ANSYS, and programmed and machined the parts myself.</p>
+        <table class="specs">
+          <tr><th>Helix</th><td>Variable ramp angle, 39° → 32° across the shift, generated from the model</td></tr>
+          <tr><th>Stiffness</th><td>Max deflection 0.503 → 0.209 mm (−58%) under the same load case</td></tr>
+          <tr><th>Load case</th><td>0.389 MPa belt pressure over the wrapped arc, 50.5 N·m torque</td></tr>
+          <tr><th>Cooling</th><td>Integrated impeller ribs on the sheave</td></tr>
+          <tr><th>Tools</th><td>MATLAB/Simulink, SOLIDWORKS, ANSYS Structural, Fusion 360 CAM</td></tr>
+          <tr><th>Made on</th><td>3-axis CNC mill and lathe</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="subs">
+      <p class="toggles"><button type="button" data-all="open">Expand all</button><button type="button" data-all="close">Collapse all</button></p>
+
+      <!-- ---------- Failure analysis ---------- -->
+      <details class="sub">
+        <summary><h3>Legacy analysis</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <p class="text">Before designing anything, I went through ten years of team records on the secondary pulley: failures, efficiency losses and parts that were hard to make. These insights would drive my design requirements.</p>
+          <div class="tbl"><table class="stack">
+            <thead><tr><th>Problem</th><th>Root cause</th><th>2026 fix</th></tr></thead>
+            <tbody>
+              <tr><td>Sheave flexed in machining and operation, causing poor surface finish (2024–2025)</td><td>Thin, unsupported and hard to fixture sheave face</td><td>Integrated impeller ribs to stiffen the sheave (deflection 0.50 → 0.21 mm), and give flat fixturing face.</td></tr>
+              <tr><td>System reached flash-boil temperatures (2023) causing belt power loss.</td><td>Belt heat; the 2024–25 fan helped but wasn't enough</td><td>The same impeller ribs move cooling air and take heat directly off the sheave. Removes need for dedicated cooling component.</td></tr>
+              <tr><td>Inefficient transmission and slow shifting; primary motor current-limited (2019–2025)</td><td>Secondary overclamped at high torque</td><td>Variable-angle cam optimized in Simulink for the clamp force needed across the shift range</td></tr>
+              <tr><td>Belt slapped the cover on throttle lift-off and helix hard to machine (2016–2025)</td><td>Extra opposing ramp held the sheave open, leaving the belt unconstrained</td><td>Extra ramp removed, fixing both. V-shaped ramps under evaluation.</td></tr>
+              <tr><td>Sheaves shifted the wrong way and slid along the keyway (2025)</td><td>Secondary oriented backwards</td><td>Secondary flipped inbound; dynamic sheave pocket redesigned for powertrain clearance. <em>Fixed in design, awaiting fabrication.</em></td></tr>
+              <tr><td>Sheave came off the shaft (2018); bushing slop after wear (2025)</td><td>Thermal expansion mismatch at high temperature; short bushing</td><td>Sheave bolted to shaft, longer bushing, retention feature on the dynamic sheave, temperature kept below 180 °C</td></tr>
+            </tbody>
+          </table></div>
+          <details class="more">
+            <summary>More</summary>
+            <div><ul class="bul">
+              <li><b>Inconsistent roller contact on the ramp:</b> crowned the contact surface for a predictable path.</li>
+              <li><b>Coarse spring tuning:</b> doubled the pretension holes for finer adjustment.</li>
+              <li><b>Spring came loose:</b> added proper tensioning and retention features.</li>
+              <li><b>Retaining ring gouged the helix:</b> Spirolox ring and spacer in a harder material.</li>
+              <li><b>Fit and envelope:</b> tolerance stackup and envelope tracked against the rest of the powertrain.</li>
+            </ul></div>
+          </details>
+          <div class="stat">
+            <strong>−58% deflection, plus cooling</strong>
+            <p>The impeller ribs solve two problems with one feature: they stiffen the sheave face against belt clamping loads, and they pump air through the CVT housing to keep the belt cool.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- ---------- Model ---------- -->
+      <details class="sub">
+        <summary><h3>Physics model in Simulink</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <p class="text">I built a Simulink model of the kinematics of the CVT to work out how much clamp force the belt actually needs at each point in the shift. It includes V-belt capstan tension, the helical-spring torque cam, the springs and the pulley geometry. The model sweeps the primary through its full travel, compares the clamp force the secondary produces against the optimal clamp force, and a ramp-angle optimizer closes the loop.</p>
+          <figure>
+            <a class="zoom" href="images/simulink-block-diagram.jpg"><img src="images/simulink-block-diagram.jpg" alt="Simulink block diagram: geometry, clamping, capstan forces, ramp angle optimizer and net clamping subsystems"></a>
+            <figcaption>Top level of the model: primary position → secondary geometry → clamping forces and capstan-derived optimal clamp → ramp-angle optimizer → net secondary clamping. Override with fixed angle to simulate historical performance.</figcaption>
+          </figure>
+          <!-- REPLACE with re-plotted version: x-axis = shift position, axis labels with units, legend inside the plot -->
+          <figure>
+            <a class="zoom" href="images/simulink-forces-geometry.jpg"><img src="images/simulink-forces-geometry.jpg" alt="Simulink output: clamping forces and pulley geometry across the shift"></a>
+            <figcaption>Model outputs across the shift (primary position swept 0 → 1.0486 in over the 10 s run). Top: net vs. optimal clamping force and its spring and engine-torque contributions. Bottom: radii, wrap angles and sheave position.<br>Displayed is data for 2025 parameters. Forces in lbf; geometry in inches and radians.</figcaption>
+          </figure>
+          <div class="text">
+              <h4>Verifying the kinematics against drive logs</h4>
+              <p>I wrote a script that uses the Simulink model's logic to generate predicted ratio from data and compare it with actual ratio derived from secondary rpm sensor. In the operating region the measured ratio stays within 0.9–1.0 of the prediction, so the model agrees within 10%. The physical system at time of testing was not reliable, but after fixes this margin will be lowered. If this script validates well, it will then quantify sheave slip and be used to tune helix geometry.</p>
+          </div>
+          <!-- Optional polish: start the left axis at 0 instead of -500 -->
+          <figure>
+            <a class="zoom" href="images/slip-check-2025.jpg"><img src="images/slip-check-2025.jpg" alt="2025 drive-log segment: engine RPM, measured and geometric secondary RPM, and their ratio"></a>
+            <figcaption>One segment of 2025 drive-log data. Shows predicted secondary rpm stays within 10% of measured when the throttle is applied. Data taken over increasing secondary RPM region for this flat ground test.</figcaption>
+          </figure>
+          <details class="more">
+            <summary>Technical deep dive: wrap-angle physics and assumptions</summary>
+            <div class="text">
+              <p>The belt's tight-to-slack tension ratio follows the standard V-belt capstan relation.</p>
+              <p class="eq">T<sub>tight</sub> / T<sub>slack</sub> = e<sup>μβ / sin(φ/2)</sup></p>
+              <p>I extended the standard capstan model to split the wrap into an active (load-carrying) arc and an inactive arc, following belt creep theory literature. This is necessary as clamping must account for both normal force for power transmission (standard friction modeling) and for constraining the inactive arc. This makes the Simulink model more accurate and closer to use in future electronics tuning.</p>
+              <p>The physics follows the path of engine torque &amp; geometric knowns -&gt; tension delta, delta / friction + clamping from inactive arc = min clamping force. Then use compressive and torsional components of spring acting on the helix and the pulley torque acting on helix to get clamping as function of angle and solve for the optimal angle. Each parameter changes in different shift positions so iterate from zero to get full helix profile. Add FOS to deal with dynamic loading.</p>
+              <!-- ADD: your torque-cam force balance and spring equations here if you want to show them -->
+              <p><b>Assumptions:</b> quasi-static shifting, constant friction coefficient, rigid sheaves and belt cross-section in the kinematics.</p>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <!-- ---------- Cam optimization ---------- -->
+      <details class="sub">
+        <summary><h3>Model-generated variable-angle helix</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <div class="row">
+            <div>
+              <p>A fixed-angle cam clamps correctly at only one point in the shift. Using the model, I found the optimal ramp angle at every shift position, which drops from about 39° at low ratio to about 31.8° at the end of travel. That clamps hard where the belt needs it and backs off where the old cam overclamped.</p>
+              <p>To turn that curve into a part, a MATLAB script iterates across the secondary shift range in fixed 0.001 in axial steps. This combined with known optimal angle generates xy points that map the helical profile. Importing these into SOLIDWORKS as a curve fit parametrically drives the geometric design with easy iteration.</p>
+            </div>
+            <!-- REPLACE with retitled plot (current title has a typo) -->
+            <figure>
+              <a class="zoom" href="images/ramp-angle-vs-shift.jpg"><img src="images/ramp-angle-vs-shift.jpg" alt="Optimal ramp angle vs. secondary axial shift, decreasing from about 39 to 32 degrees"></a>
+              <figcaption>Optimal ramp angle vs. secondary axial shift.</figcaption>
+            </figure>
+          </div>
+          <!-- REPLACE with export that hides the leftover sketch lines on the ramp face -->
+          <figure style="max-width:520px">
+            <a class="zoom bare" href="images/cam-cad-clean.png"><img src="images/cam-cad-clean.png" alt="Helix CAD with the extra ramp removed"></a>
+            <figcaption>Helix with the extra ramp removed: no belt slap, and far easier to machine.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <!-- ---------- Mechanical design ---------- -->
+      <details class="sub">
+        <summary><h3>Mechanical design</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <p class="text">I redesigned the secondary pulley assembly in SOLIDWORKS with a new design, fixing the documented retention and interference issues while reducing axial travel by an inch. Key features: impeller ribs, bolted sheave retention, a longer bushing, a crowned ramp contact, Spirolox retention with a hardened spacer, and doubled spring pretension holes. Kept stackup under .010 in for performance to match the model.</p>
+          <!-- Both side views are scaled so the shafts are the same size. Keep the flex numbers equal to each image's pixel width. -->
+          <figure class="compare">
+            <div class="same-scale">
+              <div style="flex:524"><p class="lh">2025</p><a class="zoom bare" href="images/secondary-side-2025.png"><img src="images/secondary-side-2025.png" alt="Side view of the 2025 secondary assembly"></a></div>
+              <div style="flex:483"><p class="lh">2026</p><a class="zoom bare" href="images/secondary-side-2026.png"><img src="images/secondary-side-2026.png" alt="Side view of the 2026 secondary assembly, flipped inbound"></a></div>
+            </div>
+            <figcaption>Side views at the same scale (matched shaft size). The 2026 secondary is flipped inbound, with impeller ribs on the dynamic sheave and a more compact helix.</figcaption>
+          </figure>
+          <p class="text">The impeller ribs make the 2026 design 0.1 lb heavier, but remove the need for dedicated cooling features.</p>
+        </div>
+      </details>
+
+      <!-- ---------- FEA ---------- -->
+      <details class="sub">
+        <summary><h3>Structural validation (ANSYS)</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <p class="text">I checked each part with ANSYS Static Structural, but I will show the process for the dynamic sheave. Loads come from the Simulink model: 0.389 MPa belt clamping pressure (400 lbs axial load) applied only over the belt-wrapped arc, plus 50.5 N·m of torque. <b>Identical fixturing and loads between 2025 and 2026.</b></p>
+          <div class="grid3">
+            <figure>
+              <a class="zoom" href="images/fea-bc-belt-face.jpg"><img src="images/fea-bc-belt-face.jpg" alt="Belt face loads: pressure over the wrapped arc and torque"></a>
+              <figcaption><b>(a) Belt face.</b> A: pressure effect of 400 lbs. clamp on belt; B: transmitted torque. Shown on the 2025 sheave; identical on 2026. (assumes an even pressure distribution, a simplification)</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/fea-bc-back-face.jpg"><img src="images/fea-bc-back-face.jpg" alt="Back face constraints: compression-only bore support and roller pin holes"></a>
+              <figcaption><b>(b) Back face.</b> C: compression-only support to model bushing behavior properly.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/fea-bc-pin-detail.jpg"><img src="images/fea-bc-pin-detail.jpg" alt="Roller pin hole displacement constraint in a cylindrical coordinate system"></a>
+              <figcaption><b>(c) Pin-hole.</b> Rollers prevent axial and tangential motion (0 mm displacement axially and tangentially).</figcaption>
+            </figure>
+          </div>
+          <!-- REPLACE both with versions on the same color scale (0–0.503 mm), mesh hidden, same camera angle -->
+          <div class="grid2">
+            <figure>
+              <a class="zoom" href="images/fea-deformation-2025.jpg"><img src="images/fea-deformation-2025.jpg" alt="2025 dynamic sheave total deformation, max 0.503 mm"></a>
+              <figcaption><b>2025 sheave:</b> 0.503 mm max deformation.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/fea-deformation-2026.jpg"><img src="images/fea-deformation-2026.jpg" alt="2026 dynamic sheave with impeller ribs, max 0.209 mm"></a>
+              <figcaption><b>2026 sheave with impeller ribs:</b> 0.209 mm max deformation.</figcaption>
+            </figure>
+          </div>
+          <div class="text">
+            <div class="tbl"><table>
+              <thead><tr><th></th><th class="num">2025 sheave</th><th class="num">2026 sheave</th><th class="num">Change</th></tr></thead>
+              <tbody>
+                <tr><td>Max total deformation</td><td class="num">0.503 mm</td><td class="num">0.209 mm</td><td class="num">−58%</td></tr>
+              </tbody>
+            </table></div>
+            <p>Sheave flex reduces maximum ratio and wastes clamp force, so the stiffer sheave functions more efficiently.</p>
+          </div>
+          <h4>Stress and fatigue: 2026 dynamic sheave</h4>
+          <p class="text">Peak von Mises stress is 79.9 MPa, at a fillet where the mesh is refined. Against 6061-T6 with a 1.25 design factor, the margin of safety on yield is +1.76. Because the belt clamps only over the wrapped arc, every point on the sheave goes from zero to full load once per revolution. That cycle stays below the corrected fatigue strength of 6061-T6, for a predicted life beyond 5 × 10⁸ cycles.</p>
+          <figure style="max-width:820px">
+            <a class="zoom" href="images/fea-stress-2026.jpg"><img src="images/fea-stress-2026.jpg" alt="Von Mises stress at the peak-stress fillet of the 2026 dynamic sheave, maximum 79.9 MPa"></a>
+            <figcaption><b>2026 dynamic sheave:</b> equivalent (von Mises) stress, 79.9 MPa max at the refined fillet.</figcaption>
+          </figure>
+          <div class="text">
+            <div class="tbl"><table class="specs">
+              <tr><th>Peak stress</th><td>79.9 MPa von Mises (99.9 MPa with the 1.25 design factor)</td></tr>
+              <tr><th>Yield margin</th><td><b>+1.76</b></td></tr>
+              <tr><th>Predicted life</th><td><b>&gt; 5 × 10⁸ cycles</b></td></tr>
+            </table></div>
+            <p class="meta" style="margin-top:-12px">Assuming reversal to 0 stress and a Marin factor of 0.8.</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- ---------- Manufacturing ---------- -->
+      <details class="sub">
+        <summary><h3>Manufacturing</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <p class="text">I programmed the mill and lathe CAM in Fusion 360. Pictured is the helix. Utilized standard pocketing workflows and 3D curve operations for ramps.</p>
+          <div class="grid2">
+            <figure>
+              <a class="zoom" href="images/cam-toolpaths.jpg"><img src="images/cam-toolpaths.jpg" alt="Fusion 360 CAM setup and ramp finishing toolpaths"></a>
+              <figcaption>Fusion 360 CAM: operation tree and ramp finishing toolpaths.</figcaption>
+            </figure>
+            <figure>
+              <a class="zoom" href="images/cam-machined-cnc.jpg"><img src="images/cam-machined-cnc.jpg" alt="Machined variable-angle helix in the CNC mill"></a>
+              <figcaption>The finished helix, still in the mill.</figcaption>
+            </figure>
+          </div>
+          <figure style="max-width:520px">
+            <a class="zoom" href="images/test-helix-2025-car.jpg"><img src="images/test-helix-2025-car.jpg" alt="Machined test helix installed on the 2025 car's secondary"></a>
+            <figcaption>Test helix to validate ramp optimization on the 2025 car.</figcaption>
+          </figure>
+        </div>
+      </details>
+
+      <!-- ---------- Status ---------- -->
+      <details class="sub">
+        <summary><h3>Next steps</h3><span class="chev" aria-hidden="true"></span></summary>
+        <div class="sub-body">
+          <div class="grid2" style="margin-top:0">
+            <div>
+              <p class="lh">Done</p>
+              <ul class="plain ok">
+                <li>Ten-year failure and loss review</li>
+                <li>Simulink model; kinematics checked against 2025 logs</li>
+                <li>Variable-angle helix optimized and generated by script</li>
+                <li>Full secondary assembly in CAD</li>
+                <li>Hand calcs and FEA of the dynamic sheave</li>
+                <li>CAM programmed; first helix machined</li>
+              </ul>
+            </div>
+            <div>
+              <p class="lh">Next</p>
+              <ul class="plain todo">
+                <li>Machine the remaining parts, including the new dynamic sheave</li>
+                <li>Assemble and test on the car</li>
+                <li>Run the slip-check script on the new helix</li>
+                <li>Compare measured clamping behavior to model predictions</li>
+                <li>Evaluate V-shaped ramps</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</details>
+</section>
+
+<!-- ============================ OTHER BAJA WORK ============================ -->
+<section class="proj" id="baja">
+<details class="acc">
+  <summary>
+    <h2>Baja SAE: hubs and covers</h2>
+    <p class="meta">Sept 2025 – May 2026 · General Member, UCLA Baja SAE · Front hubs, actuator cover</p>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body">
+    <div class="row">
+      <figure>
+        <a class="zoom bare" href="images/hub-assembly.png"><img src="images/hub-assembly.png" alt="Front hub assembly with brake rotor"></a>
+        <figcaption>Front hub assembly.</figcaption>
+      </figure>
+      <div>
+        <h3>Front wheel hubs</h3>
+        <p style="margin-top:10px">Redesigned the front wheel hubs, cutting weight by 10%, and verified them in SOLIDWORKS FEA under calculated worst-case dynamic sideloading.</p>
+        <figure>
+          <a class="zoom card" href="images/hub-fea-fos.png"><img src="images/hub-fea-fos.png" alt="Factor-of-safety plot of the hub, minimum 2.66"></a>
+          <figcaption>Factor of safety under the worst-case dynamic sideload: minimum 2.66.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="grid2">
+      <figure>
+        <a class="zoom bare" href="images/hub-part.png"><img src="images/hub-part.png" alt="Redesigned front hub"></a>
+        <figcaption>The redesigned hub.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom" href="images/hub-section.jpg"><img src="images/hub-section.jpg" alt="Section view through the wheel and hub assembly"></a>
+        <figcaption>Section view through the wheel and hub assembly.</figcaption>
+      </figure>
+    </div>
+    <div class="row" style="margin-top:56px">
+      <figure>
+        <a class="zoom bare" href="images/cover-closeup.png"><img src="images/cover-closeup.png" alt="Transmission actuator cover shown transparent, with the ball-screw actuator inside"></a>
+        <figcaption>The cover, shown transparent, with the ball-screw actuator inside.</figcaption>
+      </figure>
+      <div>
+        <h3>Transmission actuator cover</h3>
+        <p style="margin-top:10px">Designed and manufactured a cover that waterproofs critical transmission electronics in a tight space while keeping them serviceable. I also made other mounts and covers by 3D printing, milling, turning and TIG welding.</p>
+      </div>
+    </div>
+    <figure style="max-width:760px">
+      <a class="zoom" href="images/cover-in-car.jpg"><img src="images/cover-in-car.jpg" alt="Actuator cover in place on the car, above the CVT and beside the engine"></a>
+      <figcaption>In place on the car, above the CVT and beside the engine.</figcaption>
+    </figure>
+  </div>
+</details>
+</section>
+
+<!-- ============================ OTHER WORK ============================ -->
+<section class="proj" id="other">
+<details class="acc">
+  <summary>
+    <h2>Other work</h2>
+    <p class="meta">YogaBot, Los Altos Hacks · Historical garden, Santa Clara County Parks</p>
+    <span class="chev" aria-hidden="true"></span>
+  </summary>
+  <div class="acc-body text">
+    <!-- To add an entry: copy a <div class="entry"> block -->
+    <div class="entry">
+      <h3>YogaBot</h3>
+      <p class="meta">Los Altos Hacks · Nov 2024 · Won "Most Technically Complicated" of 100+ teams</p>
+      <p>Yoga posture-checking software: MediaPipe in Python tracks joint positions, and the app compares joint angles against a database of 20+ reference poses. Full stack in Java with Vaadin.</p>
+      <!-- ADD: <a href="LINK">GitHub / Devpost ↗</a> -->
+    </div>
+    <div class="entry">
+      <h3>Historical garden installation</h3>
+      <p class="meta">Santa Clara County Parks Department · Jan – Jul 2024</p>
+      <p>Drafted the layout for 3,000+ sq ft of irrigation and planting at a historical garden, wrote the $1,000+ budget, materials list and safety plan that won county permit approval, and managed 20+ workers over five days (300+ hours).</p>
+    </div>
+  </div>
+</details>
+</section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="band" id="contact"><div class="band-in">
+  <a class="big" href="mailto:Ryangr721@gmail.com">Ryangr721@gmail.com</a>
+  <p><a href="https://www.linkedin.com/in/ryan-grube-0638581b8">LinkedIn ↗</a> · <a href="resume.pdf">Resume ↗</a></p>
+  <p>Design &amp; analysis: SOLIDWORKS, ANSYS Structural, MATLAB/Simulink, Fusion 360 CAM, Python, Java</p>
+  <p>Manufacturing: manual and CNC 3-axis mill and lathe, TIG welding, 3D printing</p>
+  <p>Los Angeles, CA · U.S. Citizen</p>
+</div></footer>
+
+<!-- full-size image viewer -->
+<div id="viewer" hidden><img alt=""></div>
+
+<!-- ============ EDIT MODE TOOLBAR (hidden unless editing) ============
+     Open the page with #edit at the end of the address (or press Ctrl/Cmd+Shift+E)
+     to edit text in place, then Download or Copy the updated index.html. -->
+<div id="edit-bar" hidden>
+  <span><b>Edit mode</b> · click any text to change it · drafts save in this browser</span>
+  <button type="button" data-edit="download">Download index.html</button>
+  <button type="button" data-edit="copy">Copy page HTML</button>
+  <button type="button" data-edit="discard">Discard changes</button>
+  <button type="button" data-edit="exit">Exit</button>
+  <span id="edit-msg" role="status"></span>
+</div>
+<div id="edit-out" hidden><div>
+  <p><b>Copy this, then paste it over everything in index.html on GitHub.</b></p>
+  <textarea readonly></textarea>
+  <button type="button" data-edit="closeout">Close</button>
+</div></div>
+
+<script>
+{
+  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+  const KEY='portfolio-draft-v3';
+  const REGIONS=['header','main','footer'];
+  const EDITABLE='header h1, header .intro, header .links span, main h2, main h3, main h4, main p:not(.toggles), main li, main th, main td, figcaption, .placeholder, .stat strong, footer p';
+  const origOpen=$$('details').map(d=>d.open);
+  // Fingerprint of this version of the page: a draft only restores onto the exact version it was made from
+  const hash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+  const SIG=hash(REGIONS.map(s=>$(s).innerHTML).join('|'));
+  const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},
+               set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},
+               clear(){try{localStorage.removeItem(KEY)}catch(e){}}};
+
+  try{['portfolio-draft-v1','portfolio-draft-v2'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  // Label table cells so wide tables stack neatly on phones
+  const label=()=>$$('table.stack').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(th=>th.textContent);
+    t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>{if(h[i])c.dataset.l=h[i]}))});
+  label();
+
+  let editing=false, timer;
+
+  // Expand / collapse all nested sections
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-all]'); if(!b) return;
+    const open=b.dataset.all==='open'; b.closest('.subs').querySelectorAll('details.sub').forEach(d=>d.open=open);
+  });
+
+  // Full-size image viewer
+  const viewer=$('#viewer');
+  document.addEventListener('click',e=>{
+    const z=e.target.closest('a.zoom'); if(!z||editing) return;
+    e.preventDefault(); const img=viewer.querySelector('img'); img.src=z.getAttribute('href'); img.alt=z.querySelector('img')?.alt||''; viewer.hidden=false;
+  });
+  viewer.addEventListener('click',()=>viewer.hidden=true);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')viewer.hidden=true});
+
+  // Open the right section when a link points inside it
+  const openHash=()=>{const id=location.hash.slice(1);const t=id&&id!=='edit'&&document.getElementById(id);if(!t)return;
+    let d=t.matches('details')?t:t.querySelector(':scope>details')||t.closest('details');while(d){d.open=true;d=d.parentElement.closest('details')}};
+
+  // ---------- edit mode ----------
+  const msg=t=>{$('#edit-msg').textContent=t;clearTimeout(msg.t);msg.t=setTimeout(()=>$('#edit-msg').textContent='',2500)};
+  const save=()=>store.set({sig:SIG,data:REGIONS.map(s=>$(s).innerHTML)});
+  function enter(){
+    if(editing) return; editing=true;
+    const d=store.get();
+    if(d&&d.sig===SIG&&Array.isArray(d.data)&&d.data.length===REGIONS.length){REGIONS.forEach((s,i)=>$(s).innerHTML=d.data[i]);label();msg('Restored your unsaved draft');}
+    else if(d){store.clear();}
+    document.documentElement.classList.add('editing');
+    $('#edit-bar').hidden=false;
+    $$('details').forEach(x=>x.open=true);
+    $$(EDITABLE).forEach(el=>{el.contentEditable='true';el.spellcheck=true});
+  }
+  function exit(){
+    editing=false; document.documentElement.classList.remove('editing');
+    $('#edit-bar').hidden=true;
+    $$('[contenteditable]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('spellcheck')});
+    if(location.hash==='#edit') history.replaceState(null,'',location.pathname+location.search);
+  }
+  function exportHTML(){
+    const c=document.documentElement.cloneNode(true);
+    c.classList.remove('editing'); if(!c.className) c.removeAttribute('class');
+    c.removeAttribute('data-theme'); c.removeAttribute('style');
+    c.querySelectorAll('head script').forEach(x=>x.remove());
+    const w=document.createTreeWalker(c.querySelector('head'),NodeFilter.SHOW_COMMENT);const cm=[];while(w.nextNode())cm.push(w.currentNode);
+    cm.filter(n=>/frame-runtime/.test(n.nodeValue)).forEach(n=>n.remove());
+    c.querySelectorAll('[contenteditable]').forEach(el=>{el.removeAttribute('contenteditable');el.removeAttribute('spellcheck')});
+    c.querySelectorAll('[data-l]').forEach(el=>el.removeAttribute('data-l'));
+    c.querySelector('#edit-bar').hidden=true; c.querySelector('#edit-out').hidden=true; c.querySelector('#viewer').hidden=true;
+    c.querySelector('#viewer img').removeAttribute('src'); c.querySelector('#viewer img').setAttribute('alt','');
+    c.querySelector('#edit-out textarea').textContent='';
+    c.querySelector('#edit-msg').textContent='';
+    c.querySelectorAll('details').forEach((d,i)=>{if(origOpen[i])d.setAttribute('open','');else d.removeAttribute('open')});
+    return '<!DOCTYPE html>\n'+c.outerHTML;
+  }
+  document.addEventListener('input',()=>{if(editing){clearTimeout(timer);timer=setTimeout(save,400)}});
+  // In edit mode, clicking a section title edits it instead of closing the section
+  document.addEventListener('click',e=>{if(editing&&e.target.closest('summary'))e.preventDefault()},true);
+  document.addEventListener('keydown',e=>{
+    if((e.ctrlKey||e.metaKey)&&e.shiftKey&&e.key.toLowerCase()==='e'){e.preventDefault();editing?exit():enter();return}
+    if(editing&&e.key===' '&&e.target.closest('summary')){e.preventDefault();document.execCommand('insertText',false,' ')}
+  });
+  document.addEventListener('click',async e=>{
+    const b=e.target.closest('[data-edit]'); if(!b) return;
+    const a=b.dataset.edit;
+    if(a==='exit') exit();
+    if(a==='closeout') $('#edit-out').hidden=true;
+    if(a==='discard'){store.clear();location.reload()}
+    if(a==='download'){
+      try{const url=URL.createObjectURL(new Blob([exportHTML()],{type:'text/html'}));
+        const l=document.createElement('a');l.href=url;l.download='index.html';document.body.appendChild(l);l.click();l.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),2000);msg('Downloaded. If nothing saved, use Copy instead.')}
+      catch(err){msg('Download blocked here, so use Copy')}
+    }
+    if(a==='copy'){
+      const html=exportHTML();
+      try{await navigator.clipboard.writeText(html);msg('Copied! Paste it over index.html on GitHub.')}
+      catch(err){const o=$('#edit-out');o.querySelector('textarea').value=html;o.hidden=false;o.querySelector('textarea').select()}
+    }
+  });
+  const route=()=>{if(location.hash==='#edit')enter();else openHash()};
+  addEventListener('hashchange',route); route();
+}
+</script>
+</body>
+</html>
