@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" data-grammarly-go-enrollment-listener-ready=""><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ryan Grube</title>
 <meta name="description" content="Mechanical engineering portfolio of Ryan Grube: E-CVT design, Simulink modeling, FEA and CNC manufacturing for UCLA Baja SAE.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&amp;family=Barlow:ital,wght@0,400;0,500;0,600;1,400&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 /*
   VOICE   an engineer's build log: plain, specific, confident
@@ -185,8 +184,8 @@ footer p a{color:var(--band-accent)}
 #edit-out>div{background:var(--bg);color:var(--fg);padding:20px;width:min(760px,100%)}
 #edit-out textarea{width:100%;height:50vh;font:12px/1.4 var(--mono);margin:8px 0 12px}
 </style>
-</head>
-<body>
+<style></style></head>
+<body data-new-gr-c-s-check-loaded="14.1351.0" data-gr-ext-installed="" data-new-gr-c-s-loaded="14.1351.0">
 <!--
   ======================================================================
   HOW TO EDIT THIS PAGE
@@ -247,13 +246,13 @@ footer p a{color:var(--band-accent)}
         <p>The electronic CVT's secondary pulley must mechanically react to the electronically controlled primary pulley and is responsible for the majority of power loss.</p>
         <p>I started by analyzing historic performance, and found errors in legacy design, calculations, and a purely experimental approach. I redesigned the secondary around a Simulink physics model, developing a variable-angle torque cam (known as the helix) sized to stay a fixed FOS above slip regime. I verified each part in ANSYS, and programmed and machined the parts myself.</p>
         <table class="specs">
-          <tr><th>Helix</th><td>Variable ramp angle, 39° → 32° across the shift, generated from the model</td></tr>
+          <tbody><tr><th>Helix</th><td>Variable ramp angle, 39° → 32° across the shift, generated from the model</td></tr>
           <tr><th>Stiffness</th><td>Max deflection 0.503 → 0.209 mm (−58%) under the same load case</td></tr>
           <tr><th>Load case</th><td>0.389 MPa belt pressure over the wrapped arc, 50.5 N·m torque</td></tr>
           <tr><th>Cooling</th><td>Integrated impeller ribs on the sheave</td></tr>
           <tr><th>Tools</th><td>MATLAB/Simulink, SOLIDWORKS, ANSYS Structural, Fusion 360 CAM</td></tr>
           <tr><th>Made on</th><td>3-axis CNC mill and lathe</td></tr>
-        </table>
+        </tbody></table>
       </div>
     </div>
 
@@ -313,7 +312,7 @@ footer p a{color:var(--band-accent)}
           </div>
           <figure>
             <a class="zoom" href="images/slip-check-2025.jpg"><img src="images/slip-check-2025.jpg" alt="2025 drive-log segment: engine RPM, measured and geometric secondary RPM, and their ratio"></a>
-            <figcaption>One segment of 2025 drive-log data from a flat-ground test, over increasing secondary RPM. Secondary speed from the sensor (orange) vs. predicted from the model's geometry (green). While the CVT shifts (about 2975–2989 s), the 0.5 s average ratio (purple) stays within 7%. Spikes in the raw trace follow dropouts in the engine-RPM signal, which feeds the geometric estimate, and ratios above 1 can't be slip, so they mark model or sensor error.</figcaption>
+            <figcaption>One segment of 2025 drive-log data from a flat-ground test, over increasing secondary RPM. Secondary speed from the sensor (orange) vs. predicted from the model's geometry (green). The filtered predicted data is within 7% of expected.</figcaption>
           </figure>
           <details class="more">
             <summary>Technical deep dive: wrap-angle physics and assumptions</summary>
@@ -356,7 +355,7 @@ footer p a{color:var(--band-accent)}
       <details class="sub">
         <summary><h3>Mechanical design</h3><span class="chev" aria-hidden="true"></span></summary>
         <div class="sub-body">
-          <p class="text">I redesigned the secondary pulley assembly in SOLIDWORKS with a new design, fixing the documented retention and interference issues while reducing axial travel by an inch. Key features: impeller ribs, bolted sheave retention, a longer bushing, a crowned ramp contact, Spirolox retention with a hardened spacer, and doubled spring pretension holes. Kept stackup under .010 in for performance to match the model.</p>
+          <p class="text">I redesigned the secondary pulley assembly in SOLIDWORKS with a new design, fixing the documented retention and interference issues. <br><br>Key features: impeller ribs, bolted sheave retention, a longer bushing, a crowned ramp contact, Spirolox retention with a hardened spacer, helix ramp removal, and doubled spring pretension holes. Kept stackup under .010 in for performance to match the model.</p>
           <!-- Both side views are scaled so the shafts are the same size. Keep the flex numbers equal to each image's pixel width. -->
           <figure class="compare">
             <div class="same-scale">
@@ -416,10 +415,10 @@ footer p a{color:var(--band-accent)}
           </figure>
           <div class="text">
             <div class="tbl"><table class="specs">
-              <tr><th>Peak stress</th><td>79.9 MPa von Mises (99.9 MPa with the 1.25 design factor)</td></tr>
+              <tbody><tr><th>Peak stress</th><td>79.9 MPa von Mises (99.9 MPa with the 1.25 design factor)</td></tr>
               <tr><th>Yield margin</th><td><b>+1.76</b></td></tr>
               <tr><th>Predicted life</th><td><b>&gt; 5 × 10⁸ cycles</b></td></tr>
-            </table></div>
+            </tbody></table></div>
             <p class="meta" style="margin-top:-12px">Assuming reversal to 0 stress and a Marin factor of 0.8.</p>
           </div>
         </div>
@@ -569,12 +568,12 @@ footer p a{color:var(--band-accent)}
 </div></footer>
 
 <!-- full-size image viewer -->
-<div id="viewer" hidden><img alt=""></div>
+<div id="viewer" hidden=""><img alt=""></div>
 
 <!-- ============ EDIT MODE TOOLBAR (hidden unless editing) ============
      Open the page with #edit at the end of the address (or press Ctrl/Cmd+Shift+E)
      to edit text in place, then Download or Copy the updated index.html. -->
-<div id="edit-bar" hidden>
+<div id="edit-bar" hidden="">
   <span><b>Edit mode</b> · click any text to change it · drafts save in this browser</span>
   <button type="button" data-edit="download">Download index.html</button>
   <button type="button" data-edit="copy">Copy page HTML</button>
@@ -582,9 +581,9 @@ footer p a{color:var(--band-accent)}
   <button type="button" data-edit="exit">Exit</button>
   <span id="edit-msg" role="status"></span>
 </div>
-<div id="edit-out" hidden><div>
+<div id="edit-out" hidden=""><div>
   <p><b>Copy this, then paste it over everything in index.html on GitHub.</b></p>
-  <textarea readonly></textarea>
+  <textarea readonly=""></textarea>
   <button type="button" data-edit="closeout">Close</button>
 </div></div>
 
@@ -693,5 +692,6 @@ footer p a{color:var(--band-accent)}
   addEventListener('hashchange',route); route();
 }
 </script>
-</body>
-</html>
+
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"></grammarly-desktop-integration></html>
